@@ -65,6 +65,7 @@ function getOnlineCandidateUrls(reciterName, surah, ayat) {
 const TEXT_FIELD_MAP = {
   "Arabic": "arabic",
   "Urdu": "urdu",
+  "Urd-tafisr-e-usmani": "Urd-tafisr-e-usmani",
   "Hindi": "hindi",
   "Roman_Eng": "hinglish",
   "English": "english",
@@ -82,6 +83,7 @@ const W2W_FIELD_MAP = {
 const LANG_LABELS = {
   "Arabic": "Arabic",
   "Urdu": "Urdu",
+  "Urd-tafisr-e-usmani": "Urd-Tafsir-e-Usmani",
   "Hindi": "Hindi",
   "Roman_Eng": "Hinglish",
   "English": "English",
@@ -755,7 +757,7 @@ function formatText(lang, text) {
   }
   if (lang === 'Arabic') return `<div lang="ar" dir="rtl" class="ayat-output-border font-arabic text-2xl sm:text-3xl text-amber-100">${sanitizeArabicText(text)}</div>`;
   const cMeta = (window.CustomTranslations && window.CustomTranslations.getMeta) ? window.CustomTranslations.getMeta(lang) : null;
-  const isUrdu = (cMeta && cMeta.isUrdu) || lang.toLowerCase().includes('urdu') || lang.toLowerCase().startsWith('urd.') || /[\u0679\u0688\u0691\u06BA\u06BE\u06C1\u06D2]/.test(String(text || ''));
+  const isUrdu = (cMeta && cMeta.isUrdu) || lang.toLowerCase().includes('urdu') || (lang.toLowerCase().startsWith('urd.') || lang.toLowerCase().startsWith('urd-') || lang.toLowerCase().startsWith('urd_')) || /[\u0679\u0688\u0691\u06BA\u06BE\u06C1\u06D2]/.test(String(text || ''));
   const isRtl = isUrdu || (cMeta && cMeta.rtl) || /[\u0600-\u06FF\u0750-\u077F\u0780-\u07BF]/.test(String(text || ''));
   const fontCls = isUrdu ? 'font-urdu text-xl sm:text-2xl text-slate-100' : (isRtl ? 'font-arabic text-xl sm:text-2xl text-slate-100' : 'text-lg sm:text-xl leading-relaxed text-slate-100');
   return `<div dir="${isRtl ? 'rtl' : 'ltr'}" class="ayat-output-border ${fontCls}">${text}</div>`;
