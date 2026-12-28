@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-page="tutorial">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tutorial &amp; Help - Multi-Folder Quran MP3 Player</title>
+  <link rel="stylesheet" href="./player/css/fonts.css">
+  <link rel="stylesheet" href="./css/site.css">
+</head>
+<body>
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a href="./index.html" class="brand">
+        <span class="brand-icon">&#9654;</span>
+        <span data-i18n="brand">Multi-Folder Quran MP3 Player</span>
+      </a>
+      <nav class="nav-links">
+        <a href="./index.html" data-i18n="nav_home">Home</a>
+        <a href="./tutorial.html" class="active" data-i18n="nav_tutorial">Tutorial &amp; Help</a>
+        <a href="./offline-data.html" data-i18n="nav_offline">Quran Offline Data</a>
+        <a href="./player/index.html" target="_blank" rel="noopener noreferrer" class="nav-cta" data-i18n="nav_player">Open Web Player</a>
+        <div class="lang-switch" role="group" aria-label="Language Switch">
+          <button type="button" class="lang-btn active" data-lang-btn="en">English</button>
+          <button type="button" class="lang-btn" data-lang-btn="ur">&#x0627;&#x0631;&#x062F;&#x0648;</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <span class="pill" data-i18n="tut_pill" data-version="1.0.8">Visual User Guide &bull; v1.0.8</span>
+      <h1 style="font-size:clamp(1.6rem,3vw,2.3rem); color:#fff; margin-bottom:10px;" data-i18n="tut_h1">How to Use Multi-Folder Quran MP3 Player</h1>
+      <p class="section-sub" data-i18n-html="tut_sub">
+        Every screen and feature explained with visual previews. (Tip: If you ever want to replace any built-in preview below with a real PNG screenshot,
+        simply save <code class="mono">screen-1-main.png</code> through <code class="mono">screen-5-profiles.png</code> inside <code class="mono">website/images/</code>.)
+      </p>
+
+      <div class="shot-grid">
+
+        <!-- Screen 1: Main Dual-Panel Screen & Controls -->
+        <div class="shot-card">
+          <div class="shot-frame" data-custom-img="./images/screen-1-main.png">
+            <div class="mock-panel">
+              <div class="mock-topbar">
+                <div style="display:flex; align-items:center; gap:6px;">
+                  <span style="color:#34d399; font-weight:700;">Display 1:</span>
+                  <span class="mock-select">Arabic &#9662;</span>
+                </div>
+                <span class="mono" style="background:#1e293b; padding:1px 6px; border-radius:4px; color:#cbd5e1;">1:1</span>
+              </div>
+              <div class="mock-ayat font-arabic" dir="rtl" style="font-size:1.35rem; color:#fef3c7;">
+                &#x0628;&#x0650;&#x0633;&#x0652;&#x0645;&#x0650; &#x0627;&#x0644;&#x0644;&#x0651;&#x0670;&#x0647;&#x0650; &#x0627;&#x0644;&#x0631;&#x0651;&#x064E;&#x062D;&#x0652;&#x0645;&#x0670;&#x0646;&#x0650; &#x0627;&#x0644;&#x0631;&#x0651;&#x064E;&#x062D;&#x0650;&#x064A;&#x0652;&#x0645;&#x0650;
+              </div>
+            </div>
+            <div class="mock-panel">
+              <div class="mock-topbar">
+                <div style="display:flex; align-items:center; gap:6px;">
+                  <span style="color:#38bdf8; font-weight:700;">Display 2:</span>
+                  <span class="mock-select">Urdu &#9662;</span>
+                </div>
+                <span style="color:#fbbf24; font-size:10px; font-weight:700;">Sync Active</span>
+              </div>
+              <div class="mock-ayat font-urdu" dir="rtl" style="font-size:1.05rem; color:#f1f5f9;">
+                &#x0634;&#x0631;&#x0648;&#x0639; &#x0627;&#x0644;&#x0644;&#x06C1; &#x06A9;&#x06D2; &#x0646;&#x0627;&#x0645; &#x0633;&#x06D2; &#x062C;&#x0648; &#x0628;&#x0691;&#x0627; &#x0645;&#x06C1;&#x0631;&#x0628;&#x0627;&#x0646; &#x0646;&#x06C1;&#x0627;&#x06CC;&#x062A; &#x0631;&#x062D;&#x0645; &#x0648;&#x0627;&#x0644;&#x0627; &#x06C1;&#x06D2;
+              </div>
+            </div>
+            <div class="mock-dock">
+              <div style="display:flex; justify-content:space-between; font-size:10px;" class="mono">
+                <span style="color:#7dd3fc; font-weight:700;">001001.mp3 (Arabic_Abdul_Basit)</span>
+                <span style="color:#94a3b8;">0:03 / 0:07</span>
+              </div>
+              <div class="mock-bar"></div>
+              <div class="mock-btn-row">
+                <span class="mock-circle" title="Settings">&#9881;</span>
+                <span class="mock-circle" title="Folder Up">&#9650;</span>
+                <span class="mock-circle" title="Prev Ayah">&#9664;&#9664;</span>
+                <span class="mock-circle play" title="Play / Pause">&#9654;</span>
+                <span class="mock-circle" title="Next Ayah">&#9654;&#9654;</span>
+                <span class="mock-circle" title="Folder Down">&#9660;</span>
+                <span class="mock-circle" style="color:#fbbf24; font-size:10px;">1x</span>
+              </div>
+            </div>
+          </div>
+          <div>
+            <span class="badge-tag tag-sky" data-i18n="tut1_tag">Step 1 &mdash; Main Screen</span>
+            <h3 style="font-size:1.2rem; color:#fff; margin:8px 0;" data-i18n="tut1_title">Dual-Panel Display &amp; Peek-and-Return Controls</h3>
+            <ul class="step-list">
+              <li data-i18n-html="tut1_li1"><strong>Display 1 &amp; Display 2:</strong> Choose any language independently (Arabic, Urdu, English, Hindi, Hinglish, Transliteration, 5 Word-by-Word modes, custom added translations, or <strong>Show All</strong>).</li>
+              <li data-i18n-html="tut1_li2"><strong>Auto Portrait / Landscape:</strong> In landscape or on PC screens, Display 1, Display 2, and the Control Dock sit side-by-side in 3 clean columns.</li>
+              <li data-i18n-html="tut1_li3"><strong>Folder Up (&#9650;) / Down (&#9660;) Peek-and-Return:</strong> Temporarily plays the <em>exact same Ayah</em> from another included folder (such as Word-by-Word or Dr. Israr Tafseer), then automatically returns to your continuous cycle.</li>
+              <li data-i18n-html="tut1_li4"><strong>Prev / Next &amp; Main Speed:</strong> Step Ayah-by-Ayah, drag the seek bar, or adjust overall speed (<code class="mono">0.5x</code> to <code class="mono">2.0x</code>).</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Screen 2: Settings -> Continuous Play Sequence & Per-Folder Speed -->
+        <div class="shot-card">
+          <div class="shot-frame" data-custom-img="./images/screen-2-folders.png">
+            <div style="display:flex; justify-content:space-between; font-size:11px; color:#38bdf8; font-weight:700; padding:0 6px 6px;">
+              <span>Cont &nbsp;&nbsp; Order &nbsp;&nbsp; Reciter / Folder</span>
+              <span>Speed</span>
+            </div>
+            <div class="mock-row">
+              <div style="display:flex; align-items:center; gap:6px;">
+                <span class="mock-cont active">1</span>
+                <span style="color:#7dd3fc;">&#9650; &#9660;</span>
+                <span style="color:#10b981;">&#9745;</span>
+                <span style="color:#fff; font-weight:700;">Arabic_Abdul_Basit</span>
+              </div>
+              <span class="mock-select" style="color:#fcd34d;">1.0x &#9662;</span>
+            </div>
+            <div class="mock-row">
+              <div style="display:flex; align-items:center; gap:6px;">
+                <span class="mock-cont active">2</span>
+                <span style="color:#7dd3fc;">&#9650; &#9660;</span>
+                <span style="color:#10b981;">&#9745;</span>
+                <span style="color:#fff; font-weight:700;">Urdu_Mohd_Jalandhari</span>
+              </div>
+              <span class="mock-select" style="color:#fcd34d;">1.25x &#9662;</span>
+            </div>
+            <div class="mock-row">
+              <div style="display:flex; align-items:center; gap:6px;">
+                <span class="mock-cont">3</span>
+                <span style="color:#7dd3fc;">&#9650; &#9660;</span>
+                <span style="color:#10b981;">&#9745;</span>
+                <span style="color:#cbd5e1;">Urdu_W2W_Farhat_Hashmi</span>
+              </div>
+              <span class="mock-select" style="color:#fcd34d;">1.0x &#9662;</span>
+            </div>
+            <div class="mock-row" style="opacity:0.55;">
+              <div style="display:flex; align-items:center; gap:6px;">
+                <span class="mock-cont">4</span>
+                <span style="color:#7dd3fc;">&#9650; &#9660;</span>
+                <span>&#9744;</span>
+                <span style="color:#94a3b8;">Urd_Tfsr_Israr_Ahmad</span>
+              </div>
+              <span class="mock-select" style="color:#fcd34d;">1.5x &#9662;</span>
+            </div>
+          </div>
+          <div>
+            <span class="badge-tag tag-emerald" data-i18n="tut2_tag">Step 2 &mdash; Play Sequence &amp; Speed</span>
+            <h3 style="font-size:1.2rem; color:#fff; margin:8px 0;" data-i18n="tut2_title">Interleaved Continuous Play &amp; Per-Folder Speed</h3>
+            <ul class="step-list">
+              <li data-i18n-html="tut2_li1"><strong>Tap Serial Boxes (1, 2, 3...) under Cont:</strong> Blue glowing boxes play sequentially for <em>every Ayah</em> (e.g. <code class="mono">001001.mp3</code> in #1 Arabic, then <code class="mono">001001.mp3</code> in #2 Urdu, then automatically advance to <code class="mono">001002.mp3</code>).</li>
+              <li data-i18n-html="tut2_li2"><strong>Reorder with &#9650; / &#9660;:</strong> Put any recitation, translation, or Tafseer in the exact order you prefer.</li>
+              <li data-i18n-html="tut2_li3"><strong>Include Checkbox:</strong> Checked folders without glowing blue <code class="mono">Cont</code> stay ready for instant Peek-and-Return using the main Folder Up/Down buttons.</li>
+              <li data-i18n-html="tut2_li4"><strong>Combined Speed Formula:</strong> <code class="mono">Effective Speed = Main Speed + (Folder Speed - 1.0)</code>, so you can speed up slower translations while keeping Arabic recitation calm.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Screen 3: Quran Text & Custom / Tanzil.net Translations -->
+        <div class="shot-card">
+          <div class="shot-frame" data-custom-img="./images/screen-3-translations.png">
+            <div style="background:#0f172a; border:1px solid #334155; border-radius:10px; padding:12px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                <span style="color:#38bdf8; font-weight:700; font-size:12px;">Quran Text</span>
+                <span class="badge-tag tag-emerald" style="font-size:10px;">Built-in Default</span>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px;">
+                <span class="btn btn-primary btn-sm" style="padding:4px 10px; font-size:11px;">Load</span>
+                <span class="btn btn-emerald btn-sm" style="padding:4px 10px; font-size:11px;">Save</span>
+                <span class="btn btn-secondary btn-sm" style="padding:4px 10px; font-size:11px; color:#fde68a;">Reset Default</span>
+                <span class="btn btn-primary btn-sm" style="padding:4px 10px; font-size:11px;">Add Trans</span>
+                <span class="btn btn-emerald btn-sm" style="padding:4px 10px; font-size:11px;">Download Trans</span>
+              </div>
+              <div style="border-top:1px solid #1e293b; padding-top:8px;">
+                <div style="font-size:10px; color:#94a3b8; margin-bottom:6px;">Added Translations (Stored Offline in IndexedDB):</div>
+                <div class="mock-row" style="margin-bottom:4px;">
+                  <span><strong style="color:#fff;">Urdu.Dr.Israr</strong> <span class="mono" style="color:#94a3b8;">(6236 ayahs, .txt)</span></span>
+                  <span style="background:#be123c; color:#fff; padding:2px 7px; border-radius:4px; font-size:10px; font-weight:700;">Remove</span>
+                </div>
+                <div class="mock-row" style="margin-bottom:0;">
+                  <span><strong style="color:#fff;">English.Pickthall</strong> <span class="mono" style="color:#94a3b8;">(6236 ayahs, Tanzil)</span></span>
+                  <span style="background:#be123c; color:#fff; padding:2px 7px; border-radius:4px; font-size:10px; font-weight:700;">Remove</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <span class="badge-tag tag-sky" data-i18n="tut3_tag">Step 3 &mdash; Custom Translations</span>
+            <h3 style="font-size:1.2rem; color:#fff; margin:8px 0;" data-i18n="tut3_title">Add Local .txt Files or Download from Tanzil.net</h3>
+            <ul class="step-list">
+              <li data-i18n-html="tut3_li1"><strong>Add Trans (.txt):</strong> Import any pipe-delimited text file (e.g. <code class="mono">Urdu.Dr.Israr.txt</code> in <code class="mono">Surah|Ayat|Text</code> format). It appears immediately in Display 1 &amp; Display 2 with automatic Urdu Nastaliq RTL rendering.</li>
+              <li data-i18n-html="tut3_li2"><strong>Download Trans (Tanzil.net):</strong> Browse 40+ languages by filter or search and save any translation offline in 1 tap.</li>
+              <li data-i18n-html="tut3_li3"><strong>Offline Persistence:</strong> All added translations are stored in the app's offline IndexedDB memory and remain available after restarting. Remove any individual translation anytime.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Screen 4: Smart Rolling Cache & Full Folder Offline Downloader -->
+        <div class="shot-card" id="android-setup">
+          <div class="shot-frame" data-custom-img="./images/screen-4-downloader.png">
+            <div style="background:#0f172a; border:1px solid #334155; border-radius:10px; padding:12px;">
+              <div style="font-size:12px; font-weight:700; color:#fff; margin-bottom:2px;">Download Complete Offline Folders</div>
+              <div style="font-size:10px; color:#94a3b8; margin-bottom:8px;">Saves directly into Quran_Player_Data/&lt;FolderName&gt;/</div>
+              <div class="mock-row"><span style="color:#fff;">&#9745; <strong>Arabic_Abdul_Basit</strong></span><span class="mono" style="color:#7dd3fc;">EveryAyah ZIP</span></div>
+              <div class="mock-row"><span style="color:#fff;">&#9745; <strong>Urdu_Mohd_Jalandhari</strong></span><span class="mono" style="color:#7dd3fc;">EveryAyah ZIP</span></div>
+              <div class="mock-row"><span style="color:#fff;">&#9745; <strong>Urd_Tfsr_Israr_Ahmad</strong></span><span class="mono" style="color:#fcd34d;">Surah 1 - 114</span></div>
+              <div style="margin-top:8px;">
+                <div style="display:flex; justify-content:space-between; font-size:10px;">
+                  <span style="color:#7dd3fc;">Arabic_Abdul_Basit: Extracting MP3s...</span>
+                  <span class="mono" style="color:#fcd34d;">84%</span>
+                </div>
+                <div style="height:6px; background:#1e293b; border-radius:4px; overflow:hidden; margin-top:4px;">
+                  <div style="width:84%; height:100%; background:#0ea5e9;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <span class="badge-tag tag-amber" data-i18n="tut4_tag">Step 4 &mdash; Online + Offline Audio</span>
+            <h3 style="font-size:1.2rem; color:#fff; margin:8px 0;" data-i18n="tut4_title">Zero-Wait Streaming, Rolling Cache &amp; Full Downloads</h3>
+            <ul class="step-list">
+              <li data-i18n-html="tut4_li1"><strong>Zero Initial Wait:</strong> Opens immediately at Surah 1, Ayat 1 and streams online right away if local files are not downloaded yet.</li>
+              <li data-i18n-html="tut4_li2"><strong>Automatic Rolling Cache (-1 to +3):</strong> While playing Ayah <code class="mono">001004.mp3</code>, the app silently caches the previous Ayah (<code class="mono">001003.mp3</code>), current Ayah, and next 3 Ayahs (<code class="mono">001005</code>&ndash;<code class="mono">001007.mp3</code>) across all active Continuous Play folders.</li>
+              <li data-i18n-html="tut4_li3"><strong>Visible Storage on Android &amp; Windows:</strong> Grant access once to <code class="mono">Quran_Player_Data</code> (or choose its path during Windows setup), then download full ZIPs or Surah ranges for 100% offline playback.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Screen 5: Profiles, Jump & Background Playback -->
+        <div class="shot-card">
+          <div class="shot-frame" data-custom-img="./images/screen-5-profiles.png">
+            <div style="background:#0f172a; border:1px solid #334155; border-radius:10px; padding:12px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <span style="color:#38bdf8; font-weight:700; font-size:12px;">Saved Settings &amp; Profiles</span>
+                <span class="mono" style="font-size:10px; color:#fcd34d;">Surah 2 : Ayat 255</span>
+              </div>
+              <div class="mock-row">
+                <span style="color:#cbd5e1;">Morning Tilawat</span>
+                <span style="background:#059669; color:#fff; padding:2px 8px; border-radius:4px; font-size:10px; font-weight:700;">Save Name</span>
+              </div>
+              <div class="mock-row">
+                <span style="color:#fff; font-weight:700;">Current Settings &#9662;</span>
+                <div style="display:flex; gap:4px;">
+                  <span style="background:#0284c7; color:#fff; padding:2px 8px; border-radius:4px; font-size:10px; font-weight:700;">Load</span>
+                  <span style="background:#be123c; color:#fff; padding:2px 7px; border-radius:4px; font-size:10px; font-weight:700;">Del</span>
+                </div>
+              </div>
+              <div style="margin-top:8px; padding:8px; border-radius:8px; background:rgba(6,78,59,0.3); border:1px solid rgba(16,185,129,0.4); font-size:11px; color:#6ee7b7;">
+                &#128266; Background Lock-Screen Playback Active &mdash; Screen can be turned off safely.
+              </div>
+            </div>
+          </div>
+          <div>
+            <span class="badge-tag tag-emerald" data-i18n="tut5_tag">Step 5 &mdash; Profiles &amp; Lock-Screen Audio</span>
+            <h3 style="font-size:1.2rem; color:#fff; margin:8px 0;" data-i18n="tut5_title">Auto-Resume, Named Profiles &amp; Background Playback</h3>
+            <ul class="step-list">
+              <li data-i18n-html="tut5_li1"><strong>Automatic Resume:</strong> Your exact Surah, Ayat, folder sequence, display languages, and speed auto-save continuously to <strong>Current Settings</strong>.</li>
+              <li data-i18n-html="tut5_li2"><strong>Named Profiles:</strong> Save separate study profiles (e.g. <em>Morning Tilawat</em>, <em>Surah Kahf Tafseer</em>) and switch or export/import JSON backups anytime.</li>
+              <li data-i18n-html="tut5_li3"><strong>Android Background Playback:</strong> Runs a native media foreground service with wake lock so continuous multi-folder playback keeps going even when your phone screen is locked.</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div data-i18n="footer_tut">Multi-Folder Quran MP3 Player &bull; Tutorial &amp; Help</div>
+      <div><a href="./index.html" data-i18n="back_home">Back to Home</a> &bull; <a href="./offline-data.html" data-i18n="nav_offline">Quran Offline Data</a></div>
+    </div>
+  </footer>
+
+  <!-- Automatically swaps any built-in mockup if you drop real PNG screenshots into website/images/ -->
+  <script>
+    (function () {
+      var frames = document.querySelectorAll('.shot-frame[data-custom-img]');
+      for (var i = 0; i < frames.length; i++) {
+        (function (frame) {
+          var src = frame.getAttribute('data-custom-img');
+          if (!src) return;
+          var img = new Image();
+          img.onload = function () {
+            img.className = 'shot-custom-img';
+            img.alt = 'Application Screenshot';
+            frame.innerHTML = '';
+            frame.appendChild(img);
+          };
+          img.src = src;
+        })(frames[i]);
+      }
+    })();
+  </script>
+  <script src="./js/site-i18n.js"></script>
+</body>
+</html>

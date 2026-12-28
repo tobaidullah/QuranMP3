@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-page="home">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Multi-Folder Quran MP3 Player</title>
+  <link rel="stylesheet" href="./player/css/fonts.css">
+  <link rel="stylesheet" href="./css/site.css">
+</head>
+<body>
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a href="./index.html" class="brand">
+        <span class="brand-icon">&#9654;</span>
+        <span data-i18n="brand">Multi-Folder Quran MP3 Player</span>
+      </a>
+      <nav class="nav-links">
+        <a href="./index.html" class="active" data-i18n="nav_home">Home</a>
+        <a href="./tutorial.html" data-i18n="nav_tutorial">Tutorial &amp; Help</a>
+        <a href="./offline-data.html" data-i18n="nav_offline">Quran Offline Data</a>
+        <a href="#downloads" data-i18n="nav_downloads">Downloads</a>
+        <a href="./player/index.html" target="_blank" rel="noopener noreferrer" class="nav-cta" data-i18n="nav_player">Open Web Player</a>
+        <div class="lang-switch" role="group" aria-label="Language Switch">
+          <button type="button" class="lang-btn active" data-lang-btn="en">English</button>
+          <button type="button" class="lang-btn" data-lang-btn="ur">&#x0627;&#x0631;&#x062F;&#x0648;</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <span class="pill" data-i18n="home_pill" data-version="1.0.8">Free &bull; Online &amp; Offline Study Player &bull; v1.0.8</span>
+        <h1 data-i18n="brand">Multi-Folder Quran MP3 Player</h1>
+        <p class="hero-lead" data-i18n="home_lead">
+          Listen Ayah-by-Ayah across multiple audio folders sequentially &mdash; Arabic recitation, Urdu &amp; English translations,
+          word-by-word meanings, and Tafseer lectures &mdash; synchronized with dual-panel Quran text on Web, Windows, and Android.
+        </p>
+        <div class="btn-row">
+          <a href="./player/index.html" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-i18n="home_cta_player">&#9654; Launch Online Web Player</a>
+          <a href="./tutorial.html" class="btn btn-secondary" data-i18n="home_cta_tutorial">Tutorial &amp; Visual Guide</a>
+          <a href="#downloads" class="btn btn-emerald" data-i18n="home_cta_apps">Download Windows / Android</a>
+          <a href="./offline-data.html" class="btn btn-amber" data-i18n="home_cta_offline">Quran Offline Data</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 Main Quick Links -->
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title" data-i18n="home_quick_title">Quick Access</h2>
+        <p class="section-sub" data-i18n="home_quick_sub">Choose how you want to study &mdash; stream immediately in your browser, install offline apps, or download complete audio packages.</p>
+        <div class="grid grid-5">
+          <div class="card card-highlight">
+            <span class="badge-tag tag-sky" data-i18n="card1_tag">1. Web Player</span>
+            <h3 data-i18n="card1_title">Online Web Player</h3>
+            <p data-i18n="card1_desc">Opens the exact Quran MP3 Player directly in your browser. Play Ayah-by-Ayah online immediately with no installation required.</p>
+            <div style="margin-top:auto; padding-top:8px;">
+              <a href="./player/index.html" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" style="width:100%;" data-i18n="card1_btn">Open Player</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <span class="badge-tag tag-emerald" data-i18n="card2_tag">2. User Guide</span>
+            <h3 data-i18n="card2_title">Tutorial &amp; Help</h3>
+            <p data-i18n="card2_desc">Step-by-step illustrated guide covering Display 1 &amp; 2, Continuous Play order, Peek-and-Return, per-folder speed, and custom translations.</p>
+            <div style="margin-top:auto; padding-top:8px;">
+              <a href="./tutorial.html" class="btn btn-secondary btn-sm" style="width:100%;" data-i18n="card2_btn">Read Tutorial</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <span class="badge-tag tag-sky" data-i18n="card3_tag">3. Desktop App</span>
+            <h3 data-i18n="card3_title">Windows Application</h3>
+            <p data-i18n="card3_desc">Offline Windows installer (choose separate App &amp; Data folder paths) and zero-install Portable EXE with rolling background caching.</p>
+            <div style="margin-top:auto; padding-top:8px;">
+              <a href="#win-download" class="btn btn-secondary btn-sm" style="width:100%;" data-i18n="card3_btn">Get Windows EXE</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <span class="badge-tag tag-emerald" data-i18n="card4_tag">4. Mobile App</span>
+            <h3 data-i18n="card4_title">Android Application</h3>
+            <p data-i18n="card4_desc">Native Media3 ExoPlayer APK with lock-screen background playback, rolling cache, and full 12-folder offline downloads into Quran_Player_Data.</p>
+            <div style="margin-top:auto; padding-top:8px;">
+              <a href="#android-download" class="btn btn-secondary btn-sm" style="width:100%;" data-i18n="card4_btn">Get Android APK</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <span class="badge-tag tag-amber" data-i18n="card5_tag">5. Audio &amp; Text</span>
+            <h3 data-i18n="card5_title">Quran Offline Data</h3>
+            <p data-i18n="card5_desc">Direct links and folder setup for all 5 Quran/Translation ZIP archives, 7 Tafseer collections, and Tanzil.net custom translations.</p>
+            <div style="margin-top:auto; padding-top:8px;">
+              <a href="./offline-data.html" class="btn btn-amber btn-sm" style="width:100%;" data-i18n="card5_btn">Browse Offline Data</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Purpose Section -->
+    <section class="section" style="padding-top: 8px;">
+      <div class="container">
+        <div class="card">
+          <span class="badge-tag tag-sky" data-i18n="purpose_tag">Purpose of This Project</span>
+          <h2 class="section-title" data-i18n="purpose_title">Why This Application Was Made</h2>
+          <p data-i18n-html="purpose_p1">
+            This application was created for personal and educational Quran study. While learning Arabic and striving to understand the Quran deeply,
+            listening to a single audio track is often not enough &mdash; you may want to hear <strong>one specific Ayah</strong> recited in Arabic,
+            followed immediately by its Urdu or English translation, its word-by-word breakdown, and short Tafseer explanations from different scholars
+            in sequence, before moving automatically to the next Ayah.
+          </p>
+          <p data-i18n-html="purpose_p2">
+            Standard media players play one entire folder before moving to the next. <strong>Multi-Folder Quran MP3 Player</strong> solves this by
+            interleaving matching <code class="mono">SSSAAA.mp3</code> files (such as <code class="mono">001001.mp3</code>) across your chosen folders,
+            letting you peek into any extra scholar's folder on demand, control each folder's playback speed independently, and study smoothly both online
+            and 100% offline.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Downloads Section (Links 3 & 4) -->
+    <section id="downloads" class="section" style="padding-top: 8px;">
+      <div class="container">
+        <h2 class="section-title" data-i18n="dl_title" data-version="1.0.8">Download Offline Applications (v1.0.8)</h2>
+        <p class="section-sub" data-i18n="dl_sub">Both desktop and mobile apps include the bundled Quran text database, zero external ads or trackers, instant online fallback, and full offline playback.</p>
+        <div class="grid grid-2">
+          <!-- Windows Download -->
+          <div id="win-download" class="card">
+            <span class="badge-tag tag-sky" data-i18n="win_tag">Windows 10 / 11 (64-bit)</span>
+            <h3 data-i18n="win_title">Download for Windows</h3>
+            <p data-i18n-html="win_desc">
+              Install once using the Setup Installer (prompts separately for Application Path and <code class="mono">Quran_Player_Data</code> storage path),
+              or run the Portable EXE directly from any folder or USB drive.
+            </p>
+            <div class="btn-row" style="margin-top:6px;">
+              <a href="./downloads/Quran-Player-Windows-Setup.exe" download class="btn btn-primary btn-sm" data-i18n="win_btn_setup">Download Windows Setup (.exe)</a>
+              <a href="./downloads/Quran-Player-Windows-Portable.exe" download class="btn btn-secondary btn-sm" data-i18n="win_btn_port">Download Portable (.exe)</a>
+            </div>
+            <p class="mono" style="font-size:0.78rem; color:#94a3b8; margin-top:4px;">Setup EXE (123.9 MB) &nbsp;|&nbsp; Portable EXE (123.6 MB)</p>
+          </div>
+
+          <!-- Android Download -->
+          <div id="android-download" class="card">
+            <span class="badge-tag tag-emerald" data-i18n="and_tag">Android 8.0+ (arm64-v8a)</span>
+            <h3 data-i18n="and_title">Download for Android</h3>
+            <p data-i18n-html="and_desc">
+              Signed Release APK powered by native AndroidX Media3 ExoPlayer. Supports screen-off background playback, rolling background audio caching,
+              and saving full folders into <code class="mono">Internal Storage/Quran_Player_Data</code>.
+            </p>
+            <div class="btn-row" style="margin-top:6px;">
+              <a href="./downloads/Quran-Player-Android.apk" download class="btn btn-emerald btn-sm" data-i18n="and_btn_apk">Download Android APK (.apk)</a>
+              <a href="./tutorial.html#android-setup" class="btn btn-secondary btn-sm" data-i18n="and_btn_guide">Install Guide</a>
+            </div>
+            <p class="mono" style="font-size:0.78rem; color:#94a3b8; margin-top:4px;">Android APK v1.0.8 (15.8 MB)</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Open-Source Attribution & Standard Disclaimer -->
+    <section id="disclaimer" class="section" style="padding-top: 8px;">
+      <div class="container">
+        <div class="notice-box notice-amber">
+          <h3 style="color:#fcd34d; margin-bottom:8px;" data-i18n="disc_title">Attribution &amp; Standard Disclaimer</h3>
+          <p style="margin-bottom:10px;" data-i18n-html="disc_p1">
+            <strong>No Original Authorship Claim:</strong> The programmer of this application did <strong>not</strong> create, author, or verify any
+            Quranic text, translations, word-by-word meanings, or audio recitations. This software is strictly a free, non-commercial educational
+            media player that organizes publicly available Islamic resources from respected open projects:
+          </p>
+          <ul class="step-list" style="margin-bottom:10px;">
+            <li data-i18n-html="disc_src1"><strong>Tanzil Project</strong> (<a href="https://tanzil.net/trans/" target="_blank" rel="noopener noreferrer" class="mono">https://tanzil.net/trans/</a>) &mdash; Quran text and multi-language translations (non-commercial use; please visit Tanzil.net for official updates).</li>
+            <li data-i18n-html="disc_src2"><strong>QUL / Tarteel AI</strong> (<a href="https://qul.tarteel.ai/resources?language=ur" target="_blank" rel="noopener noreferrer" class="mono">https://qul.tarteel.ai/resources?language=ur</a>) &mdash; Open Quranic linguistic and Urdu translation resources.</li>
+            <li data-i18n-html="disc_src3"><strong>Awesome-Muslims</strong> (<a href="https://github.com/fawazahmed0/Awesome-Muslims" target="_blank" rel="noopener noreferrer" class="mono">https://github.com/fawazahmed0/Awesome-Muslims</a>) &mdash; Publicly curated open Islamic datasets and references.</li>
+            <li data-i18n-html="disc_src4"><strong>EveryAyah.com</strong> (<a href="https://everyayah.com/" target="_blank" rel="noopener noreferrer" class="mono">https://everyayah.com/</a>) &mdash; Verse-by-verse Arabic, Urdu, English, and Word-by-Word MP3 recitations.</li>
+            <li data-i18n-html="disc_src5"><strong>QuranAcademy.com</strong> (<a href="https://data.quranacademy.com/Audios/VerseByVerse/" target="_blank" rel="noopener noreferrer" class="mono">https://data.quranacademy.com/Audios/VerseByVerse/</a>) &mdash; Verse-by-verse Tafseer audio lectures.</li>
+          </ul>
+          <p style="font-size:0.84rem; color:#94a3b8;" data-i18n-html="disc_p2">
+            <strong>Disclaimer:</strong> No human translation or explanation can be 100% equivalent to the original Arabic Quran. All resources are provided
+            as-is for personal, non-commercial study and educational benefit. Users are encouraged to verify translations with qualified scholars and original
+            source projects.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div data-i18n="footer_home" data-version="1.0.8">Multi-Folder Quran MP3 Player &bull; v1.0.8 &bull; Free Educational Quran Study Tool</div>
+      <div>
+        <a href="./player/index.html" target="_blank" rel="noopener noreferrer" data-i18n="nav_player">Open Web Player</a> &bull;
+        <a href="./tutorial.html" data-i18n="nav_tutorial">Tutorial &amp; Help</a> &bull;
+        <a href="./offline-data.html" data-i18n="nav_offline">Quran Offline Data</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./js/site-i18n.js"></script>
+</body>
+</html>

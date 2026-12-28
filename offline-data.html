@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-page="offline">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quran Offline Data - Multi-Folder Quran MP3 Player</title>
+  <link rel="stylesheet" href="./player/css/fonts.css">
+  <link rel="stylesheet" href="./css/site.css">
+</head>
+<body>
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a href="./index.html" class="brand">
+        <span class="brand-icon">&#9654;</span>
+        <span data-i18n="brand">Multi-Folder Quran MP3 Player</span>
+      </a>
+      <nav class="nav-links">
+        <a href="./index.html" data-i18n="nav_home">Home</a>
+        <a href="./tutorial.html" data-i18n="nav_tutorial">Tutorial &amp; Help</a>
+        <a href="./offline-data.html" class="active" data-i18n="nav_offline">Quran Offline Data</a>
+        <a href="./player/index.html" target="_blank" rel="noopener noreferrer" class="nav-cta" data-i18n="nav_player">Open Web Player</a>
+        <div class="lang-switch" role="group" aria-label="Language Switch">
+          <button type="button" class="lang-btn active" data-lang-btn="en">English</button>
+          <button type="button" class="lang-btn" data-lang-btn="ur">&#x0627;&#x0631;&#x062F;&#x0648;</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <span class="pill" data-i18n="off_pill" data-version="1.0.8">Offline Audio &amp; Text Directory &bull; v1.0.8</span>
+      <h1 style="font-size:clamp(1.6rem,3vw,2.3rem); color:#fff; margin-bottom:10px;" data-i18n="off_h1">Quran Offline Data Packages</h1>
+      <p class="section-sub" data-i18n-html="off_sub">
+        Download complete audio packages once and extract each package into its matching subfolder inside
+        <code class="mono">Quran_Player_Data/</code> for fast, 100% offline playback on Android or Windows.
+      </p>
+
+      <!-- Section 1: 5 Main Folders -->
+      <h2 class="section-title" style="margin-top:12px;" data-i18n="off_s1_title">1. Quran &amp; Translation Audio ZIPs (5 Main Folders)</h2>
+      <p class="section-sub" style="margin-bottom:12px;" data-i18n-html="off_s1_sub">
+        Hosted publicly by <a href="https://everyayah.com/" target="_blank" rel="noopener noreferrer" class="mono">EveryAyah.com</a>.
+        Each ZIP contains all 6,236 verse-by-verse MP3 files (<code class="mono">001001.mp3</code> to <code class="mono">114006.mp3</code>).
+      </p>
+      <div class="table-wrap" style="margin-bottom:28px;">
+        <table>
+          <thead>
+            <tr>
+              <th data-i18n="th_folder">Target Folder Name</th>
+              <th data-i18n="th_desc">Description / Reciter</th>
+              <th data-i18n="th_format">Source Format</th>
+              <th data-i18n="th_link">Download Link</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono" style="color:#fff; font-weight:700;">Arabic_Abdul_Basit</td>
+              <td data-i18n="f_desc_1">Arabic Recitation &mdash; Qari Abdul Basit Murattal (64 kbps)</td>
+              <td data-i18n="fmt_zip">Full Quran ZIP</td>
+              <td><a href="https://everyayah.com/data/Abdul_Basit_Murattal_64kbps/000_versebyverse.zip" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" data-i18n="btn_dl_zip">Download ZIP</a></td>
+            </tr>
+            <tr>
+              <td class="mono" style="color:#fff; font-weight:700;">Arabic_Khalifa_Tunaiji</td>
+              <td data-i18n="f_desc_2">Arabic Recitation &mdash; Sheikh Khalifa Al-Tunaiji (64 kbps)</td>
+              <td data-i18n="fmt_zip">Full Quran ZIP</td>
+              <td><a href="https://everyayah.com/data/khalefa_al_tunaiji_64kbps/000_versebyverse.zip" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" data-i18n="btn_dl_zip">Download ZIP</a></td>
+            </tr>
+            <tr>
+              <td class="mono" style="color:#fff; font-weight:700;">Urdu_Mohd_Jalandhari</td>
+              <td data-i18n="f_desc_3">Urdu Translation &mdash; Fateh Muhammad Jalandhry (Shamshad Ali Khan 46 kbps)</td>
+              <td data-i18n="fmt_zip">Full Quran ZIP</td>
+              <td><a href="https://everyayah.com/data/translations/urdu_shamshad_ali_khan_46kbps/000_versebyverse.zip" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" data-i18n="btn_dl_zip">Download ZIP</a></td>
+            </tr>
+            <tr>
+              <td class="mono" style="color:#fff; font-weight:700;">Urdu_W2W_Farhat_Hashmi</td>
+              <td data-i18n="f_desc_4">Urdu Word-by-Word Translation &mdash; Dr. Farhat Hashmi</td>
+              <td data-i18n="fmt_zip">Full Quran ZIP</td>
+              <td><a href="https://everyayah.com/data/translations/urdu_farhat_hashmi/000_versebyverse.zip" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" data-i18n="btn_dl_zip">Download ZIP</a></td>
+            </tr>
+            <tr>
+              <td class="mono" style="color:#fff; font-weight:700;">English_Sahih_Int_Ibrahim</td>
+              <td data-i18n="f_desc_5">English Translation &mdash; Saheeh International (Ibrahim Walk 192 kbps)</td>
+              <td data-i18n="fmt_zip">Full Quran ZIP</td>
+              <td><a href="https://everyayah.com/data/English/Sahih_Intnl_Ibrahim_Walk_192kbps/000_versebyverse.zip" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" data-i18n="btn_dl_zip">Download ZIP</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Section 2: 7 Tafseer Folders -->
+      <h2 class="section-title" data-i18n="off_s2_title">2. Verse-by-Verse Tafseer Audio (7 Folders)</h2>
+      <p class="section-sub" style="margin-bottom:12px;" data-i18n-html="off_s2_sub">
+        Hosted publicly by <a href="https://data.quranacademy.com/Audios/VerseByVerse/" target="_blank" rel="noopener noreferrer" class="mono">QuranAcademy.com</a>.
+        Use <strong>Settings &rarr; Download Full Folders</strong> inside the Android or Windows app to download specific Surahs or the full Quran automatically as <code class="mono">SSSAAA.mp3</code>.
+      </p>
+      <div class="table-wrap" style="margin-bottom:28px;">
+        <table>
+          <thead>
+            <tr>
+              <th data-i18n="th_folder">Target Folder Name</th>
+              <th data-i18n="th_scholar">Scholar / Language</th>
+              <th data-i18n="th_server">Server Path</th>
+              <th data-i18n="th_how">How to Download</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="mono" style="color:#fff; font-weight:700;">Urd_Tfsr_Israr_Ahmad</td><td data-i18n="t_desc_1">Dr. Israr Ahmad (Urdu Tafseer)</td><td class="mono">Media-1</td><td data-i18n="how_app">Built-in App Downloader</td></tr>
+            <tr><td class="mono" style="color:#fff; font-weight:700;">Urd_Tfsr_Naveed_Ahmad</td><td data-i18n="t_desc_2">Eng. Naveed Ahmad (Urdu Tafseer)</td><td class="mono">Media-2</td><td data-i18n="how_app">Built-in App Downloader</td></tr>
+            <tr><td class="mono" style="color:#fff; font-weight:700;">Urd_Tfsr_Akif_Sayeed</td><td data-i18n="t_desc_3">Hafiz Akif Sayeed (Urdu Tafseer)</td><td class="mono">Media-3</td><td data-i18n="how_app">Built-in App Downloader</td></tr>
+            <tr><td class="mono" style="color:#fff; font-weight:700;">Urd_Tfsr_Shujauddin_Shk</td><td data-i18n="t_desc_4">Shujauddin Shaikh (Urdu Tafseer)</td><td class="mono">Media-4</td><td data-i18n="how_app">Built-in App Downloader</td></tr>
+            <tr><td class="mono" style="color:#fff; font-weight:700;">Urd_Tfsr_Arif_Rasheed</td><td data-i18n="t_desc_5">Dr. Arif Rasheed (Urdu Tafseer)</td><td class="mono">Media-5</td><td data-i18n="how_app">Built-in App Downloader</td></tr>
+            <tr><td class="mono" style="color:#fff; font-weight:700;">Eng_Tfsr_Israr_Ahmad</td><td data-i18n="t_desc_6">Dr. Israr Ahmad (English Tafseer)</td><td class="mono">Media-6</td><td data-i18n="how_app">Built-in App Downloader</td></tr>
+            <tr><td class="mono" style="color:#fff; font-weight:700;">Urd_Tfsr_Aijaz_Lateef</td><td data-i18n="t_desc_7">Aijaz Lateef (Urdu Tafseer)</td><td class="mono">Media-7</td><td data-i18n="how_app">Built-in App Downloader</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Section 3: Quran Text & Custom Translations -->
+      <h2 class="section-title" data-i18n="off_s3_title">3. Quran Text &amp; Additional Translations</h2>
+      <div class="grid grid-2">
+        <div class="card">
+          <span class="badge-tag tag-emerald" data-i18n="off_c1_tag">Bundled Text Database</span>
+          <h3 data-i18n="off_c1_title">Master Quran.json</h3>
+          <p data-i18n="off_c1_desc">Already bundled inside the Web Player, Windows EXE, and Android APK. You can also download a copy for backup or custom editing.</p>
+          <div style="margin-top:auto; padding-top:8px;">
+            <a href="./player/Quran.json" download="Quran.json" class="btn btn-secondary btn-sm" data-i18n="off_c1_btn">Download Quran.json</a>
+          </div>
+        </div>
+        <div class="card">
+          <span class="badge-tag tag-sky" data-i18n="off_c2_tag">40+ Languages</span>
+          <h3 data-i18n="off_c2_title">Tanzil.net Custom Translations (.txt)</h3>
+          <p data-i18n-html="off_c2_desc">
+            Download any translation from Tanzil.net in <strong>Text (with aya numbers)</strong> format (<code class="mono">1|1|Text</code>),
+            then import it via <strong>Settings &rarr; Quran Text &rarr; Add Trans</strong> (or use <strong>Download Trans</strong> directly inside the app).
+          </p>
+          <div style="margin-top:auto; padding-top:8px;">
+            <a href="https://tanzil.net/trans/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" data-i18n="off_c2_btn">Open Tanzil.net Translations</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div data-i18n="footer_off">Multi-Folder Quran MP3 Player &bull; Quran Offline Data</div>
+      <div><a href="./index.html" data-i18n="nav_home">Home</a> &bull; <a href="./tutorial.html" data-i18n="nav_tutorial">Tutorial &amp; Help</a> &bull; <a href="./player/index.html" target="_blank" rel="noopener noreferrer" data-i18n="nav_player">Open Web Player</a></div>
+    </div>
+  </footer>
+
+  <script src="./js/site-i18n.js"></script>
+</body>
+</html>

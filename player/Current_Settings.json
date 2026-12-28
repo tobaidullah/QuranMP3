@@ -1,0 +1,27 @@
+{
+  "profileName": "Current_Settings",
+  "updatedAt": "2026-12-13T00:00:00.000Z",
+  "surah": 1,
+  "ayat": 1,
+  "folderIdx": 0,
+  "folderPath": "MP3/Arabic_Abdul_Basit",
+  "folderLabel": "Arabic_Abdul_Basit",
+  "speed": 1.0,
+  "topPanelLang": "Arabic",
+  "bottomPanelLang": "Urdu",
+  "arabicCompat": "auto",
+  "folders": [
+    { "reciter": "Arabic_Abdul_Basit", "path": "MP3/Arabic_Abdul_Basit", "label": "Arabic_Abdul_Basit", "include": true, "cont": true, "speed": 1.0 },
+    { "reciter": "Arabic_Khalifa_Tunaiji", "path": "MP3/Arabic_Khalifa_Tunaiji", "label": "Arabic_Khalifa_Tunaiji", "include": true, "cont": false, "speed": 1.0 },
+    { "reciter": "Urdu_Mohd_Jalandhari", "path": "MP3/Urdu_Mohd_Jalandhari", "label": "Urdu_Mohd_Jalandhari", "include": true, "cont": true, "speed": 1.0 },
+    { "reciter": "Urdu_W2W_Farhat_Hashmi", "path": "MP3/Urdu_W2W_Farhat_Hashmi", "label": "Urdu_W2W_Farhat_Hashmi", "include": true, "cont": false, "speed": 1.0 },
+    { "reciter": "English_Sahih_Int_Ibrahim", "path": "MP3/English_Sahih_Int_Ibrahim", "label": "English_Sahih_Int_Ibrahim", "include": true, "cont": false, "speed": 1.0 },
+    { "reciter": "Urd_Tfsr_Israr_Ahmad", "path": "MP3/Urd_Tfsr_Israr_Ahmad", "label": "Urd_Tfsr_Israr_Ahmad", "include": false, "cont": false, "speed": 1.0 },
+    { "reciter": "Urd_Tfsr_Naveed_Ahmad", "path": "MP3/Urd_Tfsr_Naveed_Ahmad", "label": "Urd_Tfsr_Naveed_Ahmad", "include": false, "cont": false, "speed": 1.0 },
+    { "reciter": "Urd_Tfsr_Akif_Sayeed", "path": "MP3/Urd_Tfsr_Akif_Sayeed", "label": "Urd_Tfsr_Akif_Sayeed", "include": false, "cont": false, "speed": 1.0 },
+    { "reciter": "Urd_Tfsr_Shujauddin_Shk", "path": "MP3/Urd_Tfsr_Shujauddin_Shk", "label": "Urd_Tfsr_Shujauddin_Shk", "include": false, "cont": false, "speed": 1.0 },
+    { "reciter": "Urd_Tfsr_Arif_Rasheed", "path": "MP3/Urd_Tfsr_Arif_Rasheed", "label": "Urd_Tfsr_Arif_Rasheed", "include": false, "cont": false, "speed": 1.0 },
+    { "reciter": "Eng_Tfsr_Israr_Ahmad", "path": "MP3/Eng_Tfsr_Israr_Ahmad", "label": "Eng_Tfsr_Israr_Ahmad", "include": false, "cont": false, "speed": 1.0 },
+    { "reciter": "Urd_Tfsr_Aijaz_Lateef", "path": "MP3/Urd_Tfsr_Aijaz_Lateef", "label": "Urd_Tfsr_Aijaz_Lateef", "include": false, "cont": false, "speed": 1.0 }
+  ]
+}

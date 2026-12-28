@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Quran Player</title>
+  <link rel="stylesheet" href="./css/fonts.css">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+  <div id="appRoot" class="w-full h-full flex flex-col landscape:flex-row lg:flex-row p-1.5 sm:p-2.5 gap-1.5 sm:gap-2 relative overflow-hidden">
+
+    <!-- 1. Display Panel 1 -->
+    <div id="topPanel" class="scrollable-panel flex-1 min-h-0 min-w-0 bg-[#151b2b] rounded-xl border-2 border-slate-600/80 p-2.5 sm:p-3.5 relative shadow-inner flex flex-col">
+      <div class="flex justify-between items-center mb-2 shrink-0 select-none border-b border-slate-700/70 pb-1.5 gap-1.5">
+        <div class="flex items-center gap-1.5 min-w-0">
+          <span class="text-[11px] font-bold text-emerald-400 bg-emerald-900/30 px-1.5 py-0.5 rounded shrink-0">Display 1:</span>
+          <select id="topLangSelect" class="bg-[#1e293b] text-xs font-bold text-white border border-slate-500 rounded px-1.5 py-1 cursor-pointer max-w-full truncate">
+            <option value="Arabic">Arabic</option>
+            <option value="Urdu">Urdu</option>
+            <option value="Hindi">Hindi</option>
+            <option value="Roman_Eng">Hinglish</option>
+            <option value="English">English</option>
+            <option value="Transliteration">Transliteration</option>
+            <option value="ARA-ENG-W2W">W2W Arabic + English</option>
+            <option value="ARA-URD-W2W">W2W Arabic + Urdu</option>
+            <option value="ARA-HIN-W2W">W2W Arabic + Hindi</option>
+            <option value="ARA-HING-W2W">W2W Arabic + Hinglish</option>
+            <option value="ARA-TRANS-W2W">W2W Arabic + Transliteration</option>
+            <option value="Show All">Show All</option>
+          </select>
+        </div>
+        <span id="topInfoBadge" class="text-[11px] font-mono text-slate-300 bg-slate-800 px-1.5 py-0.5 rounded border border-slate-600 shrink-0">Loading...</span>
+      </div>
+
+      <!-- Audio Error Banner -->
+      <div id="audioErrorBanner" class="hidden mb-2 p-2 rounded-lg bg-rose-950/90 border border-rose-600 text-rose-200 text-xs flex items-center justify-between gap-2 shrink-0">
+        <span id="audioErrorText" class="min-w-0 flex-1"></span>
+        <div class="flex items-center gap-1 shrink-0">
+          <button id="btnBannerSelectRoot" class="hidden px-2 py-0.5 bg-sky-600 hover:bg-sky-500 rounded text-white font-bold">Select Folder</button>
+          <button id="btnDismissAudioError" class="px-2 py-0.5 bg-rose-700 hover:bg-rose-600 rounded text-white font-bold" aria-label="Dismiss">X</button>
+        </div>
+      </div>
+
+      <div id="topPanelContent" class="flex-1 flex flex-col items-center justify-center text-lg sm:text-xl text-center select-text space-y-3">
+      </div>
+    </div>
+
+    <!-- 2. Display Panel 2 -->
+    <div id="bottomPanel" class="scrollable-panel flex-1 min-h-0 min-w-0 bg-[#151b2b] rounded-xl border-2 border-slate-600/80 p-2.5 sm:p-3.5 relative shadow-inner flex flex-col">
+      <div class="flex justify-between items-center mb-2 shrink-0 select-none border-b border-slate-700/70 pb-1.5 gap-1.5">
+        <div class="flex items-center gap-1.5 min-w-0">
+          <span class="text-[11px] font-bold text-sky-400 bg-sky-900/30 px-1.5 py-0.5 rounded shrink-0">Display 2:</span>
+          <select id="bottomLangSelect" class="bg-[#1e293b] text-xs font-bold text-white border border-slate-500 rounded px-1.5 py-1 cursor-pointer max-w-full truncate">
+            <option value="Arabic">Arabic</option>
+            <option value="Urdu" selected>Urdu</option>
+            <option value="Hindi">Hindi</option>
+            <option value="Roman_Eng">Hinglish</option>
+            <option value="English">English</option>
+            <option value="Transliteration">Transliteration</option>
+            <option value="ARA-ENG-W2W">W2W Arabic + English</option>
+            <option value="ARA-URD-W2W">W2W Arabic + Urdu</option>
+            <option value="ARA-HIN-W2W">W2W Arabic + Hindi</option>
+            <option value="ARA-HING-W2W">W2W Arabic + Hinglish</option>
+            <option value="ARA-TRANS-W2W">W2W Arabic + Transliteration</option>
+            <option value="Show All">Show All</option>
+          </select>
+        </div>
+        <span id="peekBadge" class="hidden text-[11px] font-bold text-amber-400 bg-amber-900/30 px-1.5 py-0.5 rounded animate-pulse shrink-0">Peeking...</span>
+      </div>
+      <div id="bottomPanelContent" class="flex-1 flex flex-col items-center justify-center text-lg sm:text-xl text-center select-text space-y-3">
+      </div>
+    </div>
+
+    <!-- 3. Control Panel -->
+    <div class="shrink-0 w-full landscape:w-[116px] lg:w-[132px] bg-[#1e293b] rounded-2xl border border-slate-600/60 p-2 landscape:p-1.5 lg:p-2 shadow-xl flex flex-col justify-between gap-1.5">
+      <div class="flex flex-col shrink-0">
+        <div class="flex landscape:flex-col lg:flex-col justify-between items-center landscape:items-stretch lg:items-stretch px-0.5 gap-0.5">
+          <span id="trackLabel" class="text-[11px] landscape:text-[10px] font-mono font-bold text-sky-300 truncate text-left landscape:text-center lg:text-center">001001.mp3</span>
+          <span id="timeLabel" class="text-[10px] landscape:text-[9px] font-mono text-slate-400 shrink-0 text-right landscape:text-center lg:text-center">0:00 / 0:00</span>
+        </div>
+        <input id="seekBar" type="range" min="0" max="100" value="0" class="w-full my-0.5">
+      </div>
+
+      <div class="flex-1 flex flex-row landscape:grid landscape:grid-cols-2 lg:grid lg:grid-cols-2 items-center justify-around place-items-center gap-1 landscape:gap-1.5 lg:gap-2">
+        <button id="btnPlay" class="ctrl-btn order-4 landscape:order-1 lg:order-1 landscape:col-span-2 lg:col-span-2 w-[48px] h-[48px] landscape:w-[54px] landscape:h-[54px] lg:w-[60px] lg:h-[60px] bg-gradient-to-b from-sky-400 to-blue-600 rounded-full flex items-center justify-center border border-sky-300 shadow-[0_0_12px_rgba(56,189,248,0.45)] text-white" title="Play / Pause">
+          <svg id="iconPlay" class="w-6 h-6 landscape:w-7 landscape:h-7 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          <svg id="iconPause" class="w-6 h-6 landscape:w-7 landscape:h-7 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+        </button>
+
+        <button id="btnPrev" class="ctrl-btn order-3 landscape:order-2 lg:order-2 w-[42px] h-[42px] landscape:w-[44px] landscape:h-[44px] lg:w-[48px] lg:h-[48px] bg-[#334155] rounded-full flex items-center justify-center border border-slate-500 shadow hover:bg-[#475569] text-white" title="Previous Ayah">
+          <svg class="w-4 h-4 landscape:w-5 landscape:h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+        </button>
+
+        <button id="btnNext" class="ctrl-btn order-5 landscape:order-3 lg:order-3 w-[42px] h-[42px] landscape:w-[44px] landscape:h-[44px] lg:w-[48px] lg:h-[48px] bg-[#334155] rounded-full flex items-center justify-center border border-slate-500 shadow hover:bg-[#475569] text-white" title="Next Ayah">
+          <svg class="w-4 h-4 landscape:w-5 landscape:h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+        </button>
+
+        <button id="btnFolderUp" class="ctrl-btn order-2 landscape:order-4 lg:order-4 w-[42px] h-[42px] landscape:w-[44px] landscape:h-[44px] lg:w-[48px] lg:h-[48px] bg-[#334155] rounded-full flex items-center justify-center border border-slate-500 shadow hover:bg-[#475569] text-white" title="Previous Folder">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"></path></svg>
+        </button>
+
+        <button id="btnFolderDown" class="ctrl-btn order-6 landscape:order-5 lg:order-5 w-[42px] h-[42px] landscape:w-[44px] landscape:h-[44px] lg:w-[48px] lg:h-[48px] bg-[#334155] rounded-full flex items-center justify-center border border-slate-500 shadow hover:bg-[#475569] text-white" title="Next Folder">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg>
+        </button>
+
+        <button id="btnSettings" class="ctrl-btn order-1 landscape:order-6 lg:order-6 w-[42px] h-[42px] landscape:w-[44px] landscape:h-[44px] lg:w-[48px] lg:h-[48px] bg-[#334155] rounded-full flex items-center justify-center border border-slate-500 shadow hover:bg-[#475569] text-white" title="Settings" aria-label="Settings">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+          </svg>
+        </button>
+
+        <div class="relative order-7 landscape:order-7 lg:order-7 flex items-center justify-center w-[42px] h-[42px] landscape:w-[44px] landscape:h-[44px] lg:w-[48px] lg:h-[48px] bg-[#334155] rounded-full border border-slate-500 shadow" title="Playback Speed">
+          <select id="speedSelect" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer">
+            <option value="0.5">0.5x</option>
+            <option value="0.75">0.75x</option>
+            <option value="1.0" selected>1.0x</option>
+            <option value="1.25">1.25x</option>
+            <option value="1.5">1.5x</option>
+            <option value="2.0">2.0x</option>
+          </select>
+          <span id="speedDisplay" class="text-xs font-bold text-amber-400 pointer-events-none">1x</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="settingsModal" class="fixed inset-0 bg-black/80 z-50 hidden flex flex-col justify-end sm:justify-center items-center p-2">
+    <div class="bg-[#1e293b] w-full max-w-[540px] max-h-[90dvh] rounded-2xl border border-slate-600 flex flex-col shadow-2xl overflow-hidden">
+      <div class="p-4 border-b border-slate-700 flex justify-between items-center gap-2">
+        <div class="min-w-0">
+          <h2 class="text-lg font-bold text-white">Player Settings</h2>
+          <p id="activeProfileBadge" class="text-[11px] text-emerald-400 font-mono truncate">Active: Current Settings</p>
+        </div>
+        <button id="btnCloseSettings" class="bg-blue-500 hover:bg-blue-400 text-white px-4 py-1.5 rounded-lg font-bold shrink-0">Done</button>
+      </div>
+      <div class="p-4 overflow-y-auto flex-1 space-y-5 text-sm">
+
+        <!-- Storage Folder & Full Offline Downloader -->
+        <div class="bg-[#0f172a] p-3 rounded-xl border border-slate-700 space-y-2">
+          <div class="flex justify-between items-center gap-2">
+            <label class="text-sky-400 font-bold">Quran_Player_Data Folder</label>
+            <span id="platformBadge" class="text-[10px] font-mono text-emerald-300 bg-emerald-950/50 px-2 py-0.5 rounded border border-emerald-700/50 shrink-0">Detecting...</span>
+          </div>
+          <div id="mp3RootStatusText" class="text-xs font-mono text-slate-300 bg-[#1e293b] px-2.5 py-1.5 rounded border border-slate-700 truncate">Quran_Player_Data (Online + Offline Cache)</div>
+          <div class="flex flex-wrap gap-2">
+            <button id="btnSelectRootFolder" class="bg-sky-600 hover:bg-sky-500 px-3 py-1.5 rounded font-bold text-white text-xs">Select Quran_Player_Data</button>
+            <button id="btnRescanRootFolders" class="bg-slate-700 hover:bg-slate-600 px-3 py-1.5 rounded font-bold text-sky-200 text-xs">Rescan Folders</button>
+            <button id="btnOpenDownloadModal" class="bg-emerald-600 hover:bg-emerald-500 px-3 py-1.5 rounded font-bold text-white text-xs">Download Full Folders</button>
+            <button id="btnOpenStorageManager" type="button" data-open-storage-manager class="bg-blue-500 hover:bg-blue-400 px-3 py-1.5 rounded font-bold text-white text-xs">Storage DB Manager</button>
+          </div>
+        </div>
+
+        <!-- Quran Text Manager -->
+        <div class="bg-[#0f172a] p-3 rounded-xl border border-slate-700 space-y-2">
+          <div class="flex justify-between items-center gap-2">
+            <label class="text-sky-400 font-bold">Quran Text</label>
+            <span id="quranSourceBadge" class="text-[10px] font-mono text-emerald-300 bg-emerald-950/50 px-2 py-0.5 rounded border border-emerald-700/50 shrink-0">Built-in Default</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <label class="bg-sky-600 hover:bg-sky-500 text-white px-3 py-1.5 rounded font-bold text-xs cursor-pointer">
+              Load <input id="inpImportQuranJson" type="file" accept=".json" class="hidden">
+            </label>
+            <button id="btnSaveCustomQuran" disabled class="bg-emerald-600 hover:bg-emerald-500 text-white px-3 py-1.5 rounded font-bold text-xs disabled:opacity-30">Save</button>
+            <button id="btnResetDefaultQuran" class="bg-slate-700 hover:bg-slate-600 text-amber-200 px-3 py-1.5 rounded font-bold text-xs">Reset</button>
+            <label class="bg-sky-600 hover:bg-sky-500 text-white px-3 py-1.5 rounded font-bold text-xs cursor-pointer" title="Import local .txt translation (Surah|Ayat|Text)">
+              Add Trans/Tafsir <input id="inpAddCustomTransTxt" type="file" accept=".txt,.json" class="hidden">
+            </label>
+            <button id="btnOpenTanzilModal" class="bg-emerald-600 hover:bg-emerald-500 text-white px-3 py-1.5 rounded font-bold text-xs" title="Download translations from Tanzil.net">Download Trans</button>
+            <button id="btnOpenTafsirModal" class="bg-amber-700/80 hover:bg-amber-600 text-amber-100 px-3 py-1.5 rounded font-bold text-xs" title="Download &amp; convert Tafsir JSON to local .txt">Download Tafsir</button>
+          </div>
+          <p id="quranStatusMsg" class="hidden text-xs text-emerald-400 font-semibold"></p>
+          <div id="customTransList" class="hidden pt-2 border-t border-slate-800 space-y-1.5"></div>
+        </div>
+
+        <!-- Saved Settings & Profiles -->
+        <div class="bg-[#0f172a] p-3 rounded-xl border border-slate-700 space-y-3">
+          <div class="flex justify-between items-center gap-2">
+            <label class="text-sky-400 font-bold shrink-0">Saved Settings &amp; Profiles</label>
+            <span id="liveSavedPosBadge" class="text-[11px] font-mono text-amber-300 bg-amber-950/50 px-2 py-0.5 rounded border border-amber-700/40 truncate">Surah 1 : Ayat 1</span>
+          </div>
+
+          <div class="flex gap-2 min-w-0">
+            <input id="inpPresetName" type="text" placeholder="Enter setting name (e.g. Morning Tilawat)" class="flex-1 min-w-0 bg-[#1e293b] border border-slate-600 rounded px-2 py-1.5 text-white text-xs">
+            <button id="btnSaveNamedPreset" class="bg-emerald-600 hover:bg-emerald-500 px-3 py-1.5 rounded font-bold text-white text-xs shrink-0">Save Name</button>
+          </div>
+
+          <div class="flex gap-2 items-center min-w-0">
+            <select id="selSavedPresets" class="flex-1 min-w-0 w-full truncate bg-[#1e293b] border border-slate-600 rounded px-2 py-1.5 text-white text-xs">
+            </select>
+            <button id="btnLoadPreset" class="bg-sky-600 hover:bg-sky-500 px-3 py-1.5 rounded font-bold text-white text-xs shrink-0">Load</button>
+            <button id="btnDeletePreset" class="bg-rose-700 hover:bg-rose-600 px-2.5 py-1.5 rounded font-bold text-white text-xs shrink-0" title="Delete selected profile">Del</button>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-800 text-[11px] text-slate-400">
+            <span>Auto-saves to <b>Current Settings</b> during playback</span>
+            <div class="flex flex-wrap gap-1.5">
+              <button id="btnExportSettingsFile" class="bg-slate-700 hover:bg-slate-600 text-slate-200 px-2 py-1 rounded">Export Settings</button>
+              <label class="bg-slate-700 hover:bg-slate-600 text-slate-200 px-2 py-1 rounded cursor-pointer">
+                Import Settings <input id="inpImportSettingsFile" type="file" accept=".json" class="hidden">
+              </label>
+            </div>
+          </div>
+          <p id="presetStatusMsg" class="hidden text-xs text-emerald-400 font-semibold"></p>
+        </div>
+
+        <!-- Jump to Track -->
+        <div class="bg-[#0f172a] p-3 rounded-xl border border-slate-700">
+          <label class="block text-sky-400 font-bold mb-2">Jump to Track (Surah / Ayat)</label>
+          <div class="flex gap-2">
+            <input id="inpSurah" type="number" min="1" max="114" placeholder="Surah (1-114)" class="flex-1 min-w-0 bg-[#1e293b] border border-slate-600 rounded px-2 py-1 text-white">
+            <input id="inpAyat" type="number" min="1" max="286" placeholder="Ayat (1-286)" class="flex-1 min-w-0 bg-[#1e293b] border border-slate-600 rounded px-2 py-1 text-white">
+            <button id="btnJump" class="bg-sky-600 hover:bg-sky-500 px-3 py-1 rounded font-bold text-white shrink-0">Go</button>
+          </div>
+          <p id="jumpErrorMsg" class="hidden text-xs text-rose-400 mt-2 font-semibold"></p>
+        </div>
+
+        <!-- Arabic Font Compatibility -->
+        <div class="bg-[#0f172a] p-3 rounded-xl border border-slate-700 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="text-sky-400 font-bold text-xs">Arabic Display Compatibility</div>
+            <div class="text-[11px] text-slate-400">Auto-fixes unsupported Indo-Pak marks that show as square boxes</div>
+          </div>
+          <select id="selArabicCompat" class="bg-[#1e293b] text-white border border-slate-600 rounded px-2 py-1 text-xs shrink-0">
+            <option value="auto">Auto-Fix</option>
+            <option value="always">Always Clean</option>
+            <option value="off">Raw Text</option>
+          </select>
+        </div>
+
+        <!-- Reciter Folders Config -->
+        <div>
+          <div class="flex flex-wrap items-center justify-between mb-2 px-1 gap-1.5">
+            <h3 id="foldersHeaderTitle" class="text-sky-400 font-bold">Reciter Folders - Play Order</h3>
+            <div class="flex gap-1.5 shrink-0">
+              <button id="btnExportMP3Txt" class="bg-slate-700 hover:bg-slate-600 text-amber-200 px-2 py-1 rounded text-xs font-bold">Export MP3.txt</button>
+              <label class="bg-slate-700 hover:bg-slate-600 text-emerald-200 px-2 py-1 rounded text-xs font-bold cursor-pointer">
+                Import MP3.txt <input id="inpImportMP3Txt" type="file" accept=".txt" class="hidden">
+              </label>
+            </div>
+          </div>
+          <div id="foldersConfigList" class="space-y-2">
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Full-Folder Offline Downloader Modal (12 Folders) -->
+  <div id="downloadModal" class="fixed inset-0 bg-black/80 z-50 hidden flex flex-col justify-end sm:justify-center items-center p-2">
+    <div class="bg-[#1e293b] w-full max-w-[520px] max-h-[90dvh] rounded-2xl border border-slate-600 flex flex-col shadow-2xl overflow-hidden">
+      <div class="p-4 border-b border-slate-700 flex justify-between items-center gap-2">
+        <div class="min-w-0">
+          <h2 class="text-base font-bold text-white">Download Offline Folders</h2>
+          <p class="text-[11px] text-slate-400 truncate">Saves into Quran_Player_Data for fast offline playback</p>
+        </div>
+        <button id="btnCloseDownloadModal" class="bg-slate-700 hover:bg-slate-600 text-white px-3 py-1 rounded-lg font-bold text-xs shrink-0">Close</button>
+      </div>
+      <div class="p-4 overflow-y-auto flex-1 space-y-3 text-xs">
+
+        <!-- Group A: 5 Main Folders -->
+        <div class="bg-[#0f172a] p-3 rounded-xl border border-slate-700 space-y-1.5">
+          <div class="text-sky-400 font-bold mb-1">1. Quran &amp; Translation (5 Folders - ZIP or Individual)</div>
+          <label class="flex items-center gap-2 text-white cursor-pointer">
+            <input type="checkbox" id="dlChkArabicBasit" class="w-4 h-4 accent-emerald-500" checked>
+            <span><b>Arabic_Abdul_Basit</b></span>
+          </label>
+          <label class="flex items-center gap-2 text-white cursor-pointer">
+            <input type="checkbox" id="dlChkArabicTunaiji" class="w-4 h-4 accent-emerald-500">
+            <span><b>Arabic_Khalifa_Tunaiji</b></span>
+          </label>
+          <label class="flex items-center gap-2 text-white cursor-pointer">
+            <input type="checkbox" id="dlChkUrduJalandhari" class="w-4 h-4 accent-emerald-500" checked>
+            <span><b>Urdu_Mohd_Jalandhari</b></span>
+          </label>
+          <label class="flex items-center gap-2 text-white cursor-pointer">
+            <input type="checkbox" id="dlChkUrduW2W" class="w-4 h-4 accent-emerald-500">
+            <span><b>Urdu_W2W_Farhat_Hashmi</b></span>
+          </label>
+          <label class="flex items-center gap-2 text-white cursor-pointer">
+            <input type="checkbox" id="dlChkEnglishIbrahim" class="w-4 h-4 accent-emerald-500">
+            <span><b>English_Sahih_Int_Ibrahim</b></span>
+          </label>
+        </div>
+
+        <!-- Group B: 7 Tafseer Folders -->
+        <div class="bg-[#0f172a] p-3 rounded-xl border border-slate-700 space-y-1.5">
+          <div class="text-sky-400 font-bold mb-1">2. Tafseer (7 Folders - Individual MP3s)</div>
+          <label class="flex items-center gap-2 text-white cursor-pointer">
+            <input type="checkbox" id="dlChkTfsrIsrar" class="w-4 h-4 accent-emerald-500">
+            <span><b>Urd_Tfsr_Israr_Ahmad</b></span>
+          </label>
+          <label class="flex items-center gap-2 text-white cursor-pointer">
+            <input type="checkbox" id="dlChkTfsrNaveed" class="w-4 h-4 accent-emerald-500">
+            <span><b>Urd_Tfsr_Naveed_Ahmad</b></span>
+          </label>
+          <label class="flex items-center gap-2 text-white cursor-pointer">
+            <input type="checkbox" id="dlChkTfsrAkif" class="w-4 h-4 accent-emerald-500">
+            <span><b>Urd_Tfsr_Akif_Sayeed</b></span>
+          </label>
+          <label class="flex items-center gap-2 text-white cursor-pointer">
+            <input type="checkbox" id="dlChkTfsrShuja" class="w-4 h-4 accent-emerald-500">
+            <span><b>Urd_Tfsr_Shujauddin_Shk</b></span>
+          </label>
+          <label class="flex items-center gap-2 text-white cursor-pointer">
+            <input type="checkbox" id="dlChkTfsrArif" class="w-4 h-4 accent-emerald-500">
+            <span><b>Urd_Tfsr_Arif_Rasheed</b></span>
+          </label>
+          <label class="flex items-center gap-2 text-white cursor-pointer">
+            <input type="checkbox" id="dlChkTfsrIsrarEng" class="w-4 h-4 accent-emerald-500">
+            <span><b>Eng_Tfsr_Israr_Ahmad</b></span>
+          </label>
+          <label class="flex items-center gap-2 text-white cursor-pointer">
+            <input type="checkbox" id="dlChkTfsrAijaz" class="w-4 h-4 accent-emerald-500">
+            <span><b>Urd_Tfsr_Aijaz_Lateef</b></span>
+          </label>
+        </div>
+
+        <!-- Download Method & Surah Range -->
+        <div class="bg-[#0f172a] p-3 rounded-xl border border-slate-700 space-y-2">
+          <div class="text-sky-400 font-bold">3. Download Method (For 5 Main Folders)</div>
+          <label class="flex items-center gap-2 text-white cursor-pointer">
+            <input type="radio" name="dlMode" id="dlModeZip" value="zip" class="accent-sky-500" checked>
+            <span><b>ZIP File &amp; Auto-Extract</b> (000_versebyverse.zip)</span>
+          </label>
+          <label class="flex items-center gap-2 text-white cursor-pointer">
+            <input type="radio" name="dlMode" id="dlModeIndividual" value="individual" class="accent-sky-500">
+            <span><b>Individual MP3 Files</b> (Resumable, skips existing)</span>
+          </label>
+
+          <div id="dlSurahRangeBox" class="hidden pt-2 border-t border-slate-800 space-y-1.5">
+            <div class="text-[11px] text-slate-300 font-semibold">Surah Range (1 to 114 for Individual / Tafseer):</div>
+            <div class="flex items-center gap-2">
+              <input id="dlSurahFrom" type="number" min="1" max="114" value="1" class="flex-1 min-w-0 bg-[#1e293b] border border-slate-600 rounded px-2 py-1 text-white">
+              <span class="text-slate-400">to</span>
+              <input id="dlSurahTo" type="number" min="1" max="114" value="114" class="flex-1 min-w-0 bg-[#1e293b] border border-slate-600 rounded px-2 py-1 text-white">
+            </div>
+          </div>
+        </div>
+
+        <!-- Progress Box -->
+        <div id="dlProgressBox" class="hidden bg-[#0f172a] p-3 rounded-xl border border-slate-700 space-y-2">
+          <div class="flex justify-between items-center text-[11px]">
+            <span id="dlStatusText" class="text-sky-300 font-semibold truncate">Preparing...</span>
+            <span id="dlPercentText" class="font-mono text-amber-300 shrink-0">0%</span>
+          </div>
+          <div class="w-full bg-slate-800 rounded-full overflow-hidden" style="height: 8px;">
+            <div id="dlProgressBar" class="bg-sky-600 h-full" style="width: 0%; transition: width 0.2s ease;"></div>
+          </div>
+          <div id="dlDetailText" class="text-[11px] font-mono text-slate-400 truncate"></div>
+        </div>
+
+        <div class="flex gap-2">
+          <button id="btnStartDownload" class="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2 px-3 rounded-lg">Start Download</button>
+          <button id="btnCancelDownload" class="hidden bg-rose-700 hover:bg-rose-600 text-white font-bold py-2 px-3 rounded-lg shrink-0">Cancel</button>
+        </div>
+
+        <p id="dlMsgText" class="hidden text-xs font-semibold text-emerald-400"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tanzil.net Translations Downloader Modal -->
+  <div id="tanzilModal" class="fixed inset-0 bg-black/80 z-50 hidden flex flex-col justify-end sm:justify-center items-center p-2">
+    <div class="bg-[#1e293b] w-full max-w-[540px] max-h-[90dvh] rounded-2xl border border-slate-600 flex flex-col shadow-2xl">
+      <div class="p-4 border-b border-slate-700 flex justify-between items-center gap-2">
+        <div class="min-w-0">
+          <h2 class="text-base font-bold text-white truncate">Download Quran Translations</h2>
+          <p class="text-[11px] text-slate-400 truncate">Source: Tanzil.net (Saved offline in app memory)</p>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="btnRefreshTanzilCatalog" class="bg-slate-700 hover:bg-slate-600 text-sky-200 px-2.5 py-1 rounded-lg font-bold text-xs">Refresh</button>
+          <button id="btnCloseTanzilModal" class="bg-slate-700 hover:bg-slate-600 text-white px-3 py-1 rounded-lg font-bold text-xs">Close</button>
+        </div>
+      </div>
+
+      <div class="p-3 border-b border-slate-700 space-y-2 bg-[#0f172a]">
+        <div class="flex flex-col sm:flex-row gap-2">
+          <select id="tanzilLangFilter" class="bg-[#1e293b] text-white border border-slate-600 rounded px-2 py-1.5 text-xs shrink-0">
+            <option value="ALL">All Languages</option>
+          </select>
+          <input id="tanzilSearchInput" type="text" placeholder="Search language, name, or translator..." class="flex-1 min-w-0 bg-[#1e293b] border border-slate-600 rounded px-2.5 py-1.5 text-white text-xs">
+        </div>
+        <p id="tanzilStatusMsg" class="hidden text-xs font-semibold text-emerald-400"></p>
+      </div>
+
+      <div id="tanzilListContainer" class="p-3 overflow-y-auto flex-1 space-y-2 text-xs">
+        <div class="text-slate-400 text-center p-4">Loading Tanzil.net translations...</div>
+      </div>
+
+      <div class="p-2.5 border-t border-slate-700 bg-[#0f172a] rounded-b-2xl flex items-center justify-between gap-2 text-[11px] text-slate-400">
+        <span>Translations provided by Tanzil Project (non-commercial)</span>
+        <a href="https://tanzil.net/trans/" target="_blank" rel="noopener noreferrer" class="text-sky-400 font-bold shrink-0">tanzil.net/trans</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tafsir Downloader & JSON Converter Modal -->
+  <div id="tafsirModal" class="fixed inset-0 bg-black/80 z-50 hidden flex flex-col justify-end sm:justify-center items-center p-2">
+    <div class="bg-[#1e293b] w-full max-w-[540px] max-h-[90dvh] rounded-2xl border border-slate-600 flex flex-col shadow-2xl">
+      <div class="p-4 border-b border-slate-700 flex justify-between items-center gap-2">
+        <div class="min-w-0">
+          <h2 class="text-base font-bold text-white truncate">Download Quran Tafsir</h2>
+          <p class="text-[11px] text-slate-400 truncate">Downloads JSON, converts to .txt in Quran_Player_Data/Tafsir</p>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="btnRefreshTafsirCatalog" class="bg-slate-700 hover:bg-slate-600 text-sky-200 px-2.5 py-1 rounded-lg font-bold text-xs">Refresh</button>
+          <button id="btnCloseTafsirModal" class="bg-slate-700 hover:bg-slate-600 text-white px-3 py-1 rounded-lg font-bold text-xs">Close</button>
+        </div>
+      </div>
+
+      <div class="p-3 border-b border-slate-700 space-y-2 bg-[#0f172a]">
+        <div class="flex flex-col sm:flex-row gap-2">
+          <select id="tafsirLangFilter" class="bg-[#1e293b] text-white border border-slate-600 rounded px-2 py-1.5 text-xs shrink-0">
+            <option value="ALL">All Languages</option>
+          </select>
+          <input id="tafsirSearchInput" type="text" placeholder="Search Tafsir name or language..." class="flex-1 min-w-0 bg-[#1e293b] border border-slate-600 rounded px-2.5 py-1.5 text-white text-xs">
+        </div>
+
+        <div id="tafsirProgressBox" class="hidden space-y-1.5 pt-1">
+          <div class="flex items-center justify-between gap-2 text-[11px]">
+            <span id="tafsirProgressLabel" class="text-sky-300 font-semibold truncate">Downloading...</span>
+            <div class="flex items-center gap-2 shrink-0">
+              <span id="tafsirProgressPct" class="font-mono text-amber-300">0%</span>
+              <button id="btnCancelTafsirDl" class="hidden bg-rose-700 hover:bg-rose-600 text-white px-2 py-0.5 rounded font-bold text-[10px]">Cancel</button>
+            </div>
+          </div>
+          <div class="w-full bg-slate-800 rounded-full overflow-hidden" style="height: 7px;">
+            <div id="tafsirProgressBar" class="bg-sky-600 h-full" style="width: 0%; transition: width 0.2s ease;"></div>
+          </div>
+        </div>
+
+        <p id="tafsirStatusMsg" class="hidden text-xs font-semibold text-emerald-400"></p>
+      </div>
+
+      <div id="tafsirListContainer" class="p-3 overflow-y-auto flex-1 space-y-2 text-xs">
+        <div class="text-slate-400 text-center p-4">Loading Tafsir list...</div>
+      </div>
+
+      <div class="p-2.5 border-t border-slate-700 bg-[#0f172a] rounded-b-2xl flex items-center justify-between gap-2 text-[11px] text-slate-400">
+        <span>Manual QUL JSON? Download &amp; use <b>Add Trans/Tafsir</b></span>
+        <a href="https://qul.tarteel.ai/resources/tafsir" target="_blank" rel="noopener noreferrer" class="text-sky-400 font-bold shrink-0">qul.tarteel.ai/tafsir</a>
+      </div>
+    </div>
+  </div>
+
+  <audio id="audioPlayer" preload="auto"></audio>
+
+  <script src="./js/platform-detection.js"></script>
+  <script src="./js/storage-adapter.js"></script>
+  <script src="./js/custom-translations.js"></script>
+  <script src="./js/tafsir-downloader.js"></script>
+  <script src="./js/app.js"></script>
+<!-- QURAN_STORAGE_MODULES_START -->
+<script src="storage/db-schema.js"></script>
+<script src="storage/tafsir-client.js"></script>
+<script src="storage/audio-cache.js"></script>
+<script src="storage/offline-downloader.js"></script>
+<script src="storage/quran-text-store.js"></script>
+<script src="storage/storage-manager-ui.js"></script>
+<script src="storage/storage-bootstrap.js"></script>
+<script src="storage/player-bridge.js"></script>
+<!-- QURAN_STORAGE_MODULES_END -->
+</body>
+</html>

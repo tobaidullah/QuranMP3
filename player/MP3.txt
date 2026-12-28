@@ -1,0 +1,5 @@
+# Format: path_to_folder, Label
+MP3/Arabic, Arabic
+MP3/Urdu, Urdu
+MP3/Urdu-W2W-FarhatHashmi, W2W-Urdu-Farhat-Hashmi
+MP3/English, English
