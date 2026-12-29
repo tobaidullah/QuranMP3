@@ -6,3 +6,4 @@ downloads/*.apk
 
 # Backup Quran database
 player/Quran1.json
+/downloads/V9
