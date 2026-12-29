@@ -1,7 +1,8 @@
 Quran1.json
 
-# Windows installer files
+# Windowsand Android installer files
 downloads/*.exe
+downloads/*.apk
 
 # Backup Quran database
 player/Quran1.json
